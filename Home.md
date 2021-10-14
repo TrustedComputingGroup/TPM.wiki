@@ -1,4 +1,4 @@
-Avoiding Hash Loops when making policies for a TPM 2.0 (update)
+# Avoiding Hash Loops when making policies for a TPM 2.0 (update)
 
 # Abstract
 Some TPM2_Policy functions require knowing the NAME of an object, as calculated by the TPM. For most objects, the NAME of an object is the hash of the public area of the object.  The public area of the object includes the Policy of the object. Therefor a policy cannot typically use the NAME of the object for which the policy is to be used.  This is because it forms a “hash loop”. Calculating the NAME requires the hash of (among other things) the policy. The policy itself is a hash of (among other things) the NAME.  The paper describes how one can none-the-less create an object which behaves exactly the same as an object with such a policy.
